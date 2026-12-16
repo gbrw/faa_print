@@ -1,5 +1,5 @@
 const PREFIX = 'alfajr-print-' + self.registration.scope + '-';
-const CACHE = PREFIX + 'original-background-v2';
+const CACHE = PREFIX + 'original-background-v3';
 const FILES = ["index.html", "pwa.js", "manifest.webmanifest", "icon.ico", "icon.png", "icon-192.png", "icon-512.png"].map(path => new URL(path, self.registration.scope).href);
 const BACKGROUND = new URL('alfajr.PNG', self.registration.scope).href;
 const HOME = new URL('index.html', self.registration.scope).href;
