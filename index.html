@@ -1318,6 +1318,41 @@
                 margin-bottom: 80px;
             }
         }
+        /* Identical half-sheet copies, separated by a centered cut line. */
+        .repeat-halves .half-preview-section {
+            flex: 0 0 50%;
+            height: 50%;
+            min-height: 0;
+            gap: 2mm;
+            padding: 5mm;
+        }
+        .repeat-halves .preview-text {
+            padding: 0;
+            margin: 0 !important;
+            line-height: 1.15 !important;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+            text-shadow: none;
+            transform: none;
+        }
+        .repeat-halves .half-preview-divider {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            z-index: 3;
+            border-top: 1px dashed #aaa;
+        }
+        @media screen and (max-width: 768px) {
+            #preview-half-container.repeat-halves {
+                width: 95%;
+                height: auto;
+                aspect-ratio: 210 / 297;
+            }
+            #preview-half-container.repeat-halves.landscape {
+                aspect-ratio: 297 / 210;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1557,7 +1592,7 @@
                             </label>
                             <label class="radio-label">
                                 <input type="radio" name="print-size" value="two-halves">
-                                نصفين (عرضين بالصفحة)
+                                نصف ورقة (تكرار العرض مرتين)
                             </label>
                             <label class="radio-label">
                                 <input type="radio" name="print-size" value="one-half">
@@ -1752,6 +1787,9 @@
                     backgroundDiv.style.backgroundSize = 'contain';
                     backgroundDiv.style.backgroundPosition = 'center';
                     backgroundDiv.style.backgroundRepeat = 'no-repeat';
+                    if (preview.contains(backgroundDiv) && document.querySelector('input[name="print-size"]:checked').value === 'two-halves') {
+                        updateHalfPreview();
+                    }
                 };
                 reader.readAsDataURL(backgroundImage.files[0]);
                 preview.appendChild(backgroundDiv);
@@ -1918,6 +1956,8 @@
                 halfContainer.classList.remove('landscape');
             }
             
+            halfContainer.classList.toggle('repeat-halves', printSize === 'two-halves');
+
             // Apply border
             var bStyle = borderStyle.value;
             var bWidth = borderWidth.value;
@@ -1994,6 +2034,11 @@
                     
                     halfDiv.appendChild(textDiv);
                 }
+
+                if (printSize === 'two-halves') {
+                    halfDiv.style.border = bStyle !== 'none' ? bWidth + 'px ' + bStyle + ' ' + bColor : 'none';
+                    halfContainer.style.border = 'none';
+                }
                 
                 halfContainer.appendChild(halfDiv);
             }
@@ -2043,6 +2088,9 @@
         orientationInputs.forEach(input => {
             input.addEventListener('change', function() {
                 updateOrientation(this.value);
+                if (document.querySelector('input[name="print-size"]:checked').value === 'two-halves') {
+                    updateHalfPreview();
+                }
                 printStyleElement.textContent = `@page { size: ${this.value === 'landscape' ? 'A4 landscape' : 'A4 portrait'}; }`;
             });
         });        
@@ -2139,6 +2187,36 @@
             
             var printContainer = document.createElement('div');
             printContainer.id = 'print-container';
+
+            // Print the exact two repeated halves shown in the preview.
+            if (printSize === 'two-halves') {
+                updateHalfPreview();
+                var repeatPreview = document.getElementById('preview-half-container');
+                printContainer.className = 'repeat-halves';
+                Array.from(repeatPreview.children).forEach(function(child) {
+                    printContainer.appendChild(child.cloneNode(true));
+                });
+                document.body.appendChild(printContainer);
+                var repeatStyle = document.createElement('style');
+                repeatStyle.id = 'dynamic-print-style';
+                repeatStyle.textContent = `@media print {
+                    @page { size: A4 ${orientation}; margin: 0; }
+                    html, body { width: ${pageWidth}; height: ${pageHeight}; margin: 0 !important; padding: 0 !important; }
+                    body > *:not(#print-container) { display: none !important; }
+                    #print-container.repeat-halves { display: flex !important; flex-direction: column; position: relative; width: ${pageWidth}; height: ${pageHeight}; margin: 0; padding: 0; box-sizing: border-box; break-inside: avoid; overflow: hidden; }
+                    #print-container.repeat-halves .half-preview-section { flex: 0 0 50%; height: 50%; }
+                }`;
+                document.head.appendChild(repeatStyle);
+                setTimeout(function() {
+                    window.print();
+                    setTimeout(function() {
+                        if (repeatStyle.isConnected) repeatStyle.remove();
+                        if (printContainer.isConnected) printContainer.remove();
+                        isPrinting = false;
+                    }, 500);
+                }, 200);
+                return;
+            }
             
             for (var i = 0; i < halfCount; i++) {
                 if (i === 1) {
