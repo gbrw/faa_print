@@ -1411,7 +1411,122 @@
 </style>
 <style>
 #install-app{font-size:13px;padding:8px 16px;background:#1263a6;box-shadow:none;margin-top:6px;max-width:240px;width:auto}#install-help{font-size:12px;color:#475569;text-align:center;max-width:36ch;margin:6px auto 0} @media print{#install-app,#install-help{display:none!important}}
-</style></head>
+</style>
+<style>
+@media screen {
+    html.dark-mode body {
+        background: #0f172a;
+        color: #e2e8f0;
+    }
+
+    html.dark-mode :is(
+        .container,
+        .desktop-preview-toolbar
+    ) {
+        background: #1e293b;
+        color: #e2e8f0;
+        border-color: #334155;
+    }
+
+    html.dark-mode :is(
+        .text-section,
+        .settings-controls,
+        .background-options,
+        .radio-group,
+        .checkbox-label,
+        .upload-container
+    ) {
+        background: #253347;
+        border-color: #475569;
+        color: #e2e8f0;
+        box-shadow: none;
+    }
+
+    html.dark-mode .container :is(
+        textarea,
+        select,
+        input[type="text"],
+        input[type="number"]
+    ) {
+        color-scheme: dark;
+        background-color: #0f172a;
+        color: #f1f5f9;
+        border-color: #475569;
+    }
+
+    html.dark-mode .container :is(
+        h1, h2, label, summary, output,
+        .size-info,
+        .copyright,
+        #opacity-value,
+        #install-help
+    ),
+    html.dark-mode .desktop-preview-toolbar :is(
+        strong, small
+    ) {
+        color: #e2e8f0;
+    }
+
+    html.dark-mode .container :is(
+        .logo-container,
+        .section-title,
+        .format-details,
+        .buttons,
+        .copyright
+    ) {
+        border-color: #475569;
+    }
+
+    html.dark-mode .container textarea::placeholder {
+        color: #94a3b8;
+    }
+
+    html.dark-mode #loading-overlay {
+        background: #0f172a;
+    }
+
+    html.dark-mode .container {
+        scrollbar-color: #475569 #1e293b;
+    }
+
+    html.dark-mode #preview {
+        box-shadow: 0 8px 30px #0006;
+    }
+}
+</style>
+
+<script>
+(function () {
+    const darkStart = 18;
+    const darkEnd = 6;
+
+    function updateTheme() {
+        const hour = new Date().getHours();
+        const isDark = hour >= darkStart || hour < darkEnd;
+
+        document.documentElement.classList.toggle(
+            'dark-mode', isDark
+        );
+
+        const themeColor = document.querySelector(
+            'meta[name="theme-color"]'
+        );
+
+        if (themeColor) {
+            themeColor.content = isDark
+                ? '#0f172a'
+                : '#3498db';
+        }
+    }
+
+    updateTheme();
+    setInterval(updateTheme, 30000);
+
+    window.addEventListener('focus', updateTheme);
+    document.addEventListener('visibilitychange', updateTheme);
+})();
+</script>
+</head>
 <body>
 <div id="loading-overlay">
 <div class="loading-spinner"></div>
