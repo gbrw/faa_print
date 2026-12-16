@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#3498db">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">    <title>طباعة عروض - الفجر</title>    <style>
+
+<html dir="rtl" lang="ar">
+<head> <meta charset="utf-8"/>
+<link rel="icon" type="image/x-icon" href="./icon.ico"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="./icon-192.png"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#3498db" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/> <title>طباعة عروض - الفجر</title> <style>
           html {
             scroll-behavior: smooth;
             scroll-padding-top: 10px;
@@ -1192,12 +1196,7 @@
             padding: 5mm;
         }
 
-        .half-preview-divider {
-            width: 100%;
-            height: 0;
-            border-top: 2px dashed #bbb;
-            flex-shrink: 0;
-        }
+
 
         .half-preview-empty {
             background: repeating-linear-gradient(
@@ -1336,13 +1335,7 @@
             text-shadow: none;
             transform: none;
         }
-        .repeat-halves .half-preview-divider {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            z-index: 3;
-            border-top: 1px dashed #aaa;
-        }
+
         @media screen and (max-width: 768px) {
             #preview-half-container.repeat-halves {
                 width: 95%;
@@ -1353,998 +1346,401 @@
                 aspect-ratio: 297 / 210;
             }
         }
-    </style>
-</head>
-<body>
-    <div id="loading-overlay">
-        <div class="loading-spinner"></div>
-    </div>
-    <div class="container no-print"><div class="logo-container">
-            <img src="alfajr.PNG" alt="شعار الفجر" class="logo">
-            <h1>طباعة عروض - الفجر</h1>
-        </div><div class="text-section">
-            <h2 class="section-title">النص الأول</h2>
-            <div class="form-group">                <label for="text1">المحتوى:</label>
-                <textarea id="text1" placeholder="أدخل النص الأول هنا...">عرض خاص</textarea>
-                <div class="text-controls">                    <div class="size-control">
-                        <label for="font-size1">حجم الخط:</label>
-                        <div class="font-size-input-group">
-                            <input type="number" id="font-size1" class="font-size-input" value="100" min="10" max="200">
-                            <span>px</span>
-                        </div>
-                    </div>                    <div class="font-family-control">
-                        <label for="font-family1">نوع الخط:</label>
-                        <select id="font-family1" class="font-family-select">
-                            <option value="'Cairo', sans-serif" selected>Cairo</option>
-                            <option value="Arial, sans-serif">Arial</option>
-                            <option value="'Droid Arabic Kufi', 'Arial', sans-serif">Droid Arabic Kufi</option>
-                            <option value="'Amiri', serif">Amiri</option>
-                            <option value="'Tajawal', sans-serif">Tajawal</option>
-                        </select>
-                    </div>
-                    <div class="text-style-control">
-                        <label>نمط النص:</label>
-                        <div class="text-style-options">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="bold1" checked> <strong>غامق</strong>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="italic1"> <em>مائل</em>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="underline1"> <u>تحته خط</u>
-                            </label>
-                        </div>
-                    </div>                    <div class="color-control">
-                        <label>اللون:</label>
-                        <input type="hidden" id="font-color1" value="#FF0000">
-                        <div class="color-presets">
-                            <div class="color-preset active" data-color="#FF0000" style="background-color: #FF0000;"></div>
-                            <div class="color-preset" data-color="#FF6600" style="background-color: #FF6600;"></div>
-                            <div class="color-preset" data-color="#FFCC00" style="background-color: #FFCC00;"></div>
-                            <div class="color-preset" data-color="#009900" style="background-color: #009900;"></div>
-                            <div class="color-preset" data-color="#0066CC" style="background-color: #0066CC;"></div>
-                            <div class="color-preset" data-color="#9900CC" style="background-color: #9900CC;"></div>
-                            <div class="color-preset" data-color="#000000" style="background-color: #000000;"></div>
-                            <div class="color-preset" data-color="#2ecc71" style="background-color: #2ecc71;"></div>
-                            <div class="color-preset" data-color="#e74c3c" style="background-color: #e74c3c;"></div>
-                            <div class="color-preset" data-color="#3498db" style="background-color: #3498db;"></div>
-                            <div class="color-preset" data-color="#f1c40f" style="background-color: #f1c40f;"></div>
-                            <div class="color-preset" data-color="#9b59b6" style="background-color: #9b59b6;"></div>
-                            <div class="color-preset" data-color="#1abc9c" style="background-color: #1abc9c;"></div>
-                            <div class="color-preset" data-color="#e67e22" style="background-color: #e67e22;"></div>
-                            <div class="color-preset" data-color="#34495e" style="background-color: #34495e;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <div class="text-section">
-            <h2 class="section-title">النص الثاني</h2>
-            <div class="form-group">                <label for="text2">المحتوى:</label>
-                <textarea id="text2" placeholder="أدخل اسم المادة هنا...">أدخل اسم المادة</textarea>
-                <div class="text-controls">                    <div class="size-control">
-                        <label for="font-size2">حجم الخط:</label>
-                        <div class="font-size-input-group">
-                            <input type="number" id="font-size2" class="font-size-input" value="60" min="10" max="200">
-                            <span>px</span>
-                        </div>
-                    </div>                    <div class="font-family-control">
-                        <label for="font-family2">نوع الخط:</label>
-                        <select id="font-family2" class="font-family-select">
-                            <option value="'Cairo', sans-serif" selected>Cairo</option>
-                            <option value="Arial, sans-serif">Arial</option>
-                            <option value="'Droid Arabic Kufi', 'Arial', sans-serif">Droid Arabic Kufi</option>
-                            <option value="'Amiri', serif">Amiri</option>
-                            <option value="'Tajawal', sans-serif">Tajawal</option>
-                        </select>
-                    </div>
-                    <div class="text-style-control">
-                        <label>نمط النص:</label>
-                        <div class="text-style-options">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="bold2" checked> <strong>غامق</strong>
+        /* Desktop editor: independent scrolling and an always-visible A4 preview.
+           Screen-only rules preserve the existing physical print dimensions. */
+        .desktop-preview-toolbar { display: none; }
+        @media screen and (min-width: 769px) {
+            html, body { height: 100%; }
+            body {
+                --editor-width: clamp(340px, 36vw, 540px);
+                --preview-zoom: 0.5;
+                display: grid;
+                grid-template-columns: var(--editor-width) minmax(0, 1fr);
+                grid-template-rows: 58px minmax(0, 1fr);
+                gap: 14px;
+                padding: 14px;
+                box-sizing: border-box;
+                overflow: hidden;
+                min-height: 0;
+            }
+            body > .container {
+                grid-column: 1;
+                grid-row: 1 / 3;
+                width: 100%; max-width: none; height: 100%; min-height: 0;
+                margin: 0; padding: 16px; box-sizing: border-box;
+                overflow-y: auto; overflow-x: hidden;
+            }
+            .logo-container { margin-bottom: 16px; padding-bottom: 12px; }
+            .logo { max-width: 72px; margin-bottom: 4px; }
+            h1 { font-size: 20px; margin: 6px 0 10px; }
+            .text-section { padding: 14px; margin-bottom: 12px; }
+            .section-title { margin-bottom: 10px; font-size: 16px; }
+            textarea { min-height: 58px; }
+            .text-controls { gap: 10px; }
+            .color-presets { gap: 6px; }
+            .color-preset { width: 23px; height: 23px; }
+            .settings-controls { padding: 10px; gap: 10px; }
+            .container .buttons { display: none; }
+            .desktop-preview-toolbar {
+                grid-column: 2; grid-row: 1;
+                display: flex; align-items: center; justify-content: space-between;
+                gap: 10px; padding: 8px 14px; background: white;
+                border: 1px solid #dce4ed; border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0,0,0,.05);
+            }
+            .desktop-preview-toolbar strong { color: #2c3e50; font-size: 16px; }
+            .desktop-preview-toolbar small { display: block; color: #64748b; font-size: 12px; }
+            .desktop-preview-toolbar button { background: #27ae60; padding: 9px 20px; white-space: nowrap; }
+            body > #preview, body > #preview-half-container {
+                grid-column: 2; grid-row: 2;
+                justify-self: center; align-self: center;
+                margin: 0; zoom: var(--preview-zoom);
+                flex-shrink: 0;
+                transition: none;
+            }
+            body > #preview:hover .preview-text { transform: none; }
+
+        }
+    </style>
+<style>
+[hidden]{display:none!important}.format-details{margin-top:9px;border-top:1px solid #e4e9ee;padding-top:8px}.format-details summary{cursor:pointer;color:#45637b;font-size:13px;font-weight:700}.position-controls,.quick-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}.position-controls input{width:64px}.position-controls label{margin:0;font-size:12px}#old-price,#second-old,.position-controls input{padding:7px;border:1px solid #ccd6df;border-radius:6px;box-sizing:border-box;font:inherit}#old-price,#second-old{width:100%}.spacing-control input{width:75%;vertical-align:middle}.clear-button,.desktop-preview-toolbar .clear-button{background:#64748b;box-shadow:none}.desktop-preview-toolbar button{font-size:14px;padding:9px 14px}.desktop-preview-toolbar>div{margin-inline-end:auto}.preview#preview{width:210mm;height:297mm;padding:0;margin:0;box-sizing:border-box;display:grid;gap:0;background:white;position:relative;overflow:hidden;isolation:isolate;border:0;transform:none;min-height:0;max-width:none;max-height:none;aspect-ratio:auto;transition:none;box-shadow:0 5px 18px #0002;zoom:var(--preview-zoom,1);grid-template-columns:repeat(var(--sheet-cols,1),minmax(0,1fr));grid-template-rows:repeat(var(--sheet-rows,1),minmax(0,1fr));direction:rtl}.preview#preview.landscape{width:297mm;height:210mm}.offer-cell{min-width:0;min-height:0;position:relative;box-sizing:border-box;overflow:hidden;background:white;display:flex;padding:var(--cell-padding,10mm);isolation:isolate}.offer-bg{position:absolute;inset:0;background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none;z-index:0}.offer-content{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:var(--vertical-align,center);gap:var(--text-gap,8mm);width:100%;min-width:0;height:100%;box-sizing:border-box}.offer-line{flex:none;min-width:0;width:100%;margin-inline:auto;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.15;box-sizing:border-box;position:relative;text-shadow:none}.offer-old{text-decoration:line-through;color:#555;display:block;font-size:.45em;margin-bottom:.15em}.offer-current{display:block}.offer-empty{background:white}.offer-cell:has(.offer-content[data-overflow="true"]){outline:2px solid #f59e0b;outline-offset:-2px}
+@media screen and (min-width:769px){body > #preview{grid-column:2;grid-row:2;align-self:center;justify-self:center;margin:0;zoom:var(--preview-zoom,.5)}.desktop-preview-toolbar{flex-wrap:nowrap}.container .buttons{display:none}}
+@media screen and (max-width:768px){html,body{overflow-x:hidden}.preview#preview{margin:18px auto 30px;zoom:var(--preview-zoom,.4)}.container .buttons{display:flex}.buttons #print-btn{animation:none;position:static;width:100%}}
+@media print{html,body{margin:0!important;padding:0!important;height:auto!important;width:auto!important;display:block!important;overflow:visible!important;background:white!important;direction:ltr!important}body>*:not(#preview){display:none!important}.preview#preview{display:grid!important;position:relative!important;inset:auto!important;margin:0!important;padding:0!important;width:210mm!important;height:297mm!important;min-height:0!important;max-height:none!important;max-width:none!important;zoom:1!important;transform:none!important;border:0!important;box-shadow:none!important;break-inside:avoid;page-break-after:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.preview#preview.landscape{width:297mm!important;height:210mm!important}.offer-cell:has(.offer-content[data-overflow="true"]){outline:none!important}}
+</style>
+<style>
+#install-app{font-size:13px;padding:8px 16px;background:#1263a6;box-shadow:none;margin-top:6px;max-width:240px;width:auto}#install-help{font-size:12px;color:#475569;text-align:center;max-width:36ch;margin:6px auto 0} @media print{#install-app,#install-help{display:none!important}}
+</style></head>
+<body>
+<div id="loading-overlay">
+<div class="loading-spinner"></div>
+</div>
+<div class="container no-print"><div class="logo-container">
+<img alt="شعار الفجر" class="logo" src="alfajr.PNG"/>
+<h1>طباعة عروض - الفجر</h1>
+<button id="install-app" type="button" aria-describedby="install-help">تثبيت التطبيق</button>
+<p id="install-help" role="status" hidden></p>
+</div><div class="text-section">
+<h2 class="section-title">عنوان العرض</h2>
+<div class="form-group"> <label for="text1">المحتوى:</label>
+<textarea id="text1" placeholder="أدخل النص الأول هنا...">عرض خاص</textarea>
+<details class="format-details"><summary>تنسيق النص وموقعه</summary><div class="text-controls"> <div class="size-control">
+<label for="font-size1">حجم الخط:</label>
+<div class="font-size-input-group">
+<input class="font-size-input" id="font-size1" max="200" min="10" type="number" value="100"/>
+<span>px</span>
+</div>
+</div> <div class="font-family-control">
+<label for="font-family1">نوع الخط:</label>
+<select class="font-family-select" id="font-family1">
+<option selected="" value="'Cairo', sans-serif">Cairo</option>
+<option value="Arial, sans-serif">Arial</option>
+<option value="'Droid Arabic Kufi', 'Arial', sans-serif">Droid Arabic Kufi</option>
+<option value="'Amiri', serif">Amiri</option>
+<option value="'Tajawal', sans-serif">Tajawal</option>
+</select>
+</div>
+<div class="text-style-control">
+<label>نمط النص:</label>
+<div class="text-style-options">
+<label class="checkbox-label">
+<input checked="" id="bold1" type="checkbox"/> <strong>غامق</strong>
+</label>
+<label class="checkbox-label">
+<input id="italic1" type="checkbox"/> <em>مائل</em>
+</label>
+<label class="checkbox-label">
+<input id="underline1" type="checkbox"/> <u>تحته خط</u>
+</label>
+</div>
+</div> <div class="color-control">
+<label>اللون:</label>
+<input id="font-color1" type="hidden" value="#FF0000"/>
+<div class="color-presets">
+<div class="color-preset active" data-color="#FF0000" style="background-color: #FF0000;"></div>
+<div class="color-preset" data-color="#FF6600" style="background-color: #FF6600;"></div>
+<div class="color-preset" data-color="#FFCC00" style="background-color: #FFCC00;"></div>
+<div class="color-preset" data-color="#009900" style="background-color: #009900;"></div>
+<div class="color-preset" data-color="#0066CC" style="background-color: #0066CC;"></div>
+<div class="color-preset" data-color="#9900CC" style="background-color: #9900CC;"></div>
+<div class="color-preset" data-color="#000000" style="background-color: #000000;"></div>
+<div class="color-preset" data-color="#2ecc71" style="background-color: #2ecc71;"></div>
+<div class="color-preset" data-color="#e74c3c" style="background-color: #e74c3c;"></div>
+<div class="color-preset" data-color="#3498db" style="background-color: #3498db;"></div>
+<div class="color-preset" data-color="#f1c40f" style="background-color: #f1c40f;"></div>
+<div class="color-preset" data-color="#9b59b6" style="background-color: #9b59b6;"></div>
+<div class="color-preset" data-color="#1abc9c" style="background-color: #1abc9c;"></div>
+<div class="color-preset" data-color="#e67e22" style="background-color: #e67e22;"></div>
+<div class="color-preset" data-color="#34495e" style="background-color: #34495e;"></div>
+</div>
+</div>
+</div><div class="position-controls"><label for="offset-x1">أفقي (مم)</label><input id="offset-x1" max="50" min="-50" type="number" value="0"/><label for="offset-y1">عمودي (مم)</label><input id="offset-y1" max="50" min="-50" type="number" value="0"/></div></details>
+</div>
+</div>
+<div class="text-section">
+<h2 class="section-title">اسم المادة</h2>
+<div class="form-group"> <label for="text2">المحتوى:</label>
+<textarea id="text2" placeholder="أدخل اسم المادة هنا...">أدخل اسم المادة</textarea>
+<details class="format-details"><summary>تنسيق النص وموقعه</summary><div class="text-controls"> <div class="size-control">
+<label for="font-size2">حجم الخط:</label>
+<div class="font-size-input-group">
+<input class="font-size-input" id="font-size2" max="200" min="10" type="number" value="60"/>
+<span>px</span>
+</div>
+</div> <div class="font-family-control">
+<label for="font-family2">نوع الخط:</label>
+<select class="font-family-select" id="font-family2">
+<option selected="" value="'Cairo', sans-serif">Cairo</option>
+<option value="Arial, sans-serif">Arial</option>
+<option value="'Droid Arabic Kufi', 'Arial', sans-serif">Droid Arabic Kufi</option>
+<option value="'Amiri', serif">Amiri</option>
+<option value="'Tajawal', sans-serif">Tajawal</option>
+</select>
+</div>
+<div class="text-style-control">
+<label>نمط النص:</label>
+<div class="text-style-options">
+<label class="checkbox-label">
+<input checked="" id="bold2" type="checkbox"/> <strong>غامق</strong>
+</label>
+<label class="checkbox-label">
+<input id="italic2" type="checkbox"/> <em>مائل</em>
+</label>
+<label class="checkbox-label">
+<input id="underline2" type="checkbox"/> <u>تحته خط</u>
+</label>
+</div>
+</div> <div class="color-control">
+<label>اللون:</label>
+<input id="font-color2" type="hidden" value="#000000"/>
+<div class="color-presets">
+<div class="color-preset" data-color="#FF0000" style="background-color: #FF0000;"></div>
+<div class="color-preset" data-color="#FF6600" style="background-color: #FF6600;"></div>
+<div class="color-preset" data-color="#FFCC00" style="background-color: #FFCC00;"></div>
+<div class="color-preset" data-color="#009900" style="background-color: #009900;"></div>
+<div class="color-preset" data-color="#0066CC" style="background-color: #0066CC;"></div>
+<div class="color-preset" data-color="#9900CC" style="background-color: #9900CC;"></div>
+<div class="color-preset active" data-color="#000000" style="background-color: #000000;"></div>
+<div class="color-preset" data-color="#2ecc71" style="background-color: #2ecc71;"></div>
+<div class="color-preset" data-color="#e74c3c" style="background-color: #e74c3c;"></div>
+<div class="color-preset" data-color="#3498db" style="background-color: #3498db;"></div>
+<div class="color-preset" data-color="#f1c40f" style="background-color: #f1c40f;"></div>
+<div class="color-preset" data-color="#9b59b6" style="background-color: #9b59b6;"></div>
+<div class="color-preset" data-color="#1abc9c" style="background-color: #1abc9c;"></div>
+<div class="color-preset" data-color="#e67e22" style="background-color: #e67e22;"></div>
+<div class="color-preset" data-color="#34495e" style="background-color: #34495e;"></div>
+</div>
+</div>
+</div><div class="position-controls"><label for="offset-x2">أفقي (مم)</label><input id="offset-x2" max="50" min="-50" type="number" value="0"/><label for="offset-y2">عمودي (مم)</label><input id="offset-y2" max="50" min="-50" type="number" value="0"/></div></details>
+</div>
+</div>
+<div class="text-section">
+<h2 class="section-title">السعر</h2>
+<div class="form-group"> <label for="text3">المحتوى:</label>
+<textarea id="text3" placeholder="أدخل سعر المادة هنا...">أدخل سعر المادة</textarea>
+<details class="format-details"><summary>تنسيق النص وموقعه</summary><div class="text-controls"> <div class="size-control">
+<label for="font-size3">حجم الخط:</label>
+<div class="font-size-input-group">
+<input class="font-size-input" id="font-size3" max="200" min="10" type="number" value="100"/>
+<span>px</span>
+</div>
+</div> <div class="font-family-control">
+<label for="font-family3">نوع الخط:</label>
+<select class="font-family-select" id="font-family3">
+<option selected="" value="'Cairo', sans-serif">Cairo</option>
+<option value="Arial, sans-serif">Arial</option>
+<option value="'Droid Arabic Kufi', 'Arial', sans-serif">Droid Arabic Kufi</option>
+<option value="'Amiri', serif">Amiri</option>
+<option value="'Tajawal', sans-serif">Tajawal</option>
+</select>
+</div>
+<div class="text-style-control">
+<label>نمط النص:</label>
+<div class="text-style-options">
+<label class="checkbox-label">
+<input checked="" id="bold3" type="checkbox"/> <strong>غامق</strong>
+</label>
+<label class="checkbox-label">
+<input id="italic3" type="checkbox"/> <em>مائل</em>
+</label>
+<label class="checkbox-label">
+<input id="underline3" type="checkbox"/> <u>تحته خط</u>
+</label>
+</div>
+</div> <div class="color-control">
+<label>اللون:</label>
+<input id="font-color3" type="hidden" value="#FF0000"/>
+<div class="color-presets">
+<div class="color-preset active" data-color="#FF0000" style="background-color: #FF0000;"></div>
+<div class="color-preset" data-color="#FF6600" style="background-color: #FF6600;"></div>
+<div class="color-preset" data-color="#FFCC00" style="background-color: #FFCC00;"></div>
+<div class="color-preset" data-color="#009900" style="background-color: #009900;"></div>
+<div class="color-preset" data-color="#0066CC" style="background-color: #0066CC;"></div>
+<div class="color-preset" data-color="#9900CC" style="background-color: #9900CC;"></div>
+<div class="color-preset" data-color="#000000" style="background-color: #000000;"></div>
+<div class="color-preset" data-color="#2ecc71" style="background-color: #2ecc71;"></div>
+<div class="color-preset" data-color="#e74c3c" style="background-color: #e74c3c;"></div>
+<div class="color-preset" data-color="#3498db" style="background-color: #3498db;"></div>
+<div class="color-preset" data-color="#f1c40f" style="background-color: #f1c40f;"></div>
+<div class="color-preset" data-color="#9b59b6" style="background-color: #9b59b6;"></div>
+<div class="color-preset" data-color="#1abc9c" style="background-color: #1abc9c;"></div>
+<div class="color-preset" data-color="#e67e22" style="background-color: #e67e22;"></div>
+<div class="color-preset" data-color="#34495e" style="background-color: #34495e;"></div>
+</div>
+</div>
+</div><div class="position-controls"><label for="offset-x3">أفقي (مم)</label><input id="offset-x3" max="50" min="-50" type="number" value="0"/><label for="offset-y3">عمودي (مم)</label><input id="offset-y3" max="50" min="-50" type="number" value="0"/></div></details>
+</div>
+<div class="quick-controls"><label class="checkbox-label"><input checked="" id="show-currency" type="checkbox"/> إظهار د.ع</label><label class="checkbox-label"><input checked="" id="format-price" type="checkbox"/> تنسيق السعر</label><label class="checkbox-label"><input id="show-old-price" type="checkbox"/> السعر قبل وبعد</label></div><div hidden="" id="old-price-row"><label for="old-price">السعر السابق</label><input id="old-price" inputmode="decimal" placeholder="10000" type="text"/></div></div><div class="text-section" hidden="" id="second-offer"><h2 class="section-title">العرض الثاني</h2><label for="second-title">عنوان العرض</label><textarea id="second-title">عرض خاص</textarea><label for="second-name">اسم المادة الثانية</label><textarea id="second-name" placeholder="اسم المادة الثانية"></textarea><label for="second-price">السعر الثاني</label><textarea id="second-price" placeholder="السعر الثاني"></textarea><div hidden="" id="second-old-row"><label for="second-old">السعر السابق للعرض الثاني</label><input id="second-old" inputmode="decimal" type="text"/></div><small>يستخدم العرض الثاني نفس إعدادات تنسيق العرض الأول.</small></div> <div class="text-section">
+<h2 class="section-title">إعدادات التصميم</h2>
+<div class="form-group"> <div class="settings-controls">
+<div class="background-control">
+<label>خيارات الخلفية:</label>
+<div class="background-options">
+<label class="radio-label">
+<input checked="" name="background-option" type="radio" value="default"/> الخلفية الافتراضية
                             </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="italic2"> <em>مائل</em>
+<label class="radio-label">
+<input name="background-option" type="radio" value="custom"/> خلفية مخصصة
                             </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="underline2"> <u>تحته خط</u>
+<label class="radio-label">
+<input name="background-option" type="radio" value="none"/> بدون خلفية
                             </label>
-                        </div>
-                    </div>                    <div class="color-control">
-                        <label>اللون:</label>
-                        <input type="hidden" id="font-color2" value="#000000">
-                        <div class="color-presets">
-                            <div class="color-preset" data-color="#FF0000" style="background-color: #FF0000;"></div>
-                            <div class="color-preset" data-color="#FF6600" style="background-color: #FF6600;"></div>
-                            <div class="color-preset" data-color="#FFCC00" style="background-color: #FFCC00;"></div>
-                            <div class="color-preset" data-color="#009900" style="background-color: #009900;"></div>
-                            <div class="color-preset active" data-color="#0066CC" style="background-color: #0066CC;"></div>
-                            <div class="color-preset" data-color="#9900CC" style="background-color: #9900CC;"></div>
-                            <div class="color-preset" data-color="#000000" style="background-color: #000000;"></div>
-                            <div class="color-preset" data-color="#2ecc71" style="background-color: #2ecc71;"></div>
-                            <div class="color-preset" data-color="#e74c3c" style="background-color: #e74c3c;"></div>
-                            <div class="color-preset" data-color="#3498db" style="background-color: #3498db;"></div>
-                            <div class="color-preset" data-color="#f1c40f" style="background-color: #f1c40f;"></div>
-                            <div class="color-preset" data-color="#9b59b6" style="background-color: #9b59b6;"></div>
-                            <div class="color-preset" data-color="#1abc9c" style="background-color: #1abc9c;"></div>
-                            <div class="color-preset" data-color="#e67e22" style="background-color: #e67e22;"></div>
-                            <div class="color-preset" data-color="#34495e" style="background-color: #34495e;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="text-section">
-            <h2 class="section-title">النص الثالث</h2>
-            <div class="form-group">                <label for="text3">المحتوى:</label>
-                <textarea id="text3" placeholder="أدخل سعر المادة هنا...">أدخل سعر المادة</textarea>
-                <div class="text-controls">                    <div class="size-control">
-                        <label for="font-size3">حجم الخط:</label>
-                        <div class="font-size-input-group">
-                            <input type="number" id="font-size3" class="font-size-input" value="100" min="10" max="200">
-                            <span>px</span>
-                        </div>
-                    </div>                    <div class="font-family-control">
-                        <label for="font-family3">نوع الخط:</label>
-                        <select id="font-family3" class="font-family-select">
-                            <option value="'Cairo', sans-serif" selected>Cairo</option>
-                            <option value="Arial, sans-serif">Arial</option>
-                            <option value="'Droid Arabic Kufi', 'Arial', sans-serif">Droid Arabic Kufi</option>
-                            <option value="'Amiri', serif">Amiri</option>
-                            <option value="'Tajawal', sans-serif">Tajawal</option>
-                        </select>
-                    </div>
-                    <div class="text-style-control">
-                        <label>نمط النص:</label>
-                        <div class="text-style-options">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="bold3" checked> <strong>غامق</strong>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="italic3"> <em>مائل</em>
-                            </label>
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="underline3"> <u>تحته خط</u>
-                            </label>
-                        </div>
-                    </div>                    <div class="color-control">
-                        <label>اللون:</label>
-                        <input type="hidden" id="font-color3" value="#000000">
-                        <div class="color-presets">
-                            <div class="color-preset" data-color="#FF0000" style="background-color: #FF0000;"></div>
-                            <div class="color-preset active" data-color="#FF6600" style="background-color: #FF6600;"></div>
-                            <div class="color-preset" data-color="#FFCC00" style="background-color: #FFCC00;"></div>
-                            <div class="color-preset" data-color="#009900" style="background-color: #009900;"></div>
-                            <div class="color-preset" data-color="#0066CC" style="background-color: #0066CC;"></div>
-                            <div class="color-preset" data-color="#9900CC" style="background-color: #9900CC;"></div>
-                            <div class="color-preset" data-color="#000000" style="background-color: #000000;"></div>
-                            <div class="color-preset" data-color="#2ecc71" style="background-color: #2ecc71;"></div>
-                            <div class="color-preset" data-color="#e74c3c" style="background-color: #e74c3c;"></div>
-                            <div class="color-preset" data-color="#3498db" style="background-color: #3498db;"></div>
-                            <div class="color-preset" data-color="#f1c40f" style="background-color: #f1c40f;"></div>
-                            <div class="color-preset" data-color="#9b59b6" style="background-color: #9b59b6;"></div>
-                            <div class="color-preset" data-color="#1abc9c" style="background-color: #1abc9c;"></div>
-                            <div class="color-preset" data-color="#e67e22" style="background-color: #e67e22;"></div>
-                            <div class="color-preset" data-color="#34495e" style="background-color: #34495e;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>          <div class="text-section">
-            <h2 class="section-title">إعدادات التصميم</h2>
-            <div class="form-group">                <div class="settings-controls">
-                    <div class="background-control">
-                        <label>خيارات الخلفية:</label>
-                        <div class="background-options">
-                            <label class="radio-label">
-                                <input type="radio" name="background-option" value="default" checked> الخلفية الافتراضية
-                            </label>
-                            <label class="radio-label">
-                                <input type="radio" name="background-option" value="custom"> خلفية مخصصة
-                            </label>
-                            <label class="radio-label">
-                                <input type="radio" name="background-option" value="none"> بدون خلفية
-                            </label>
-                        </div>                        <div id="custom-background-option" style="margin-top: 15px; display: none;">
-                            <label for="background-image" class="upload-label">اختر صورة مخصصة:</label>
-                            <div class="upload-container">
-                                <input type="file" id="background-image" accept="image/*" class="file-input">
-                                <div class="upload-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M12 6V18M18 12L6 12" stroke="#3498db" stroke-width="2" stroke-linecap="round"/>
-                                    </svg>
-                                    <span>اختر صورة</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="opacity-control">                        <label for="background-opacity">شفافية الخلفية:</label>
-                        <input type="range" id="background-opacity" min="0" max="1" step="0.1" value="0.2" class="opacity-slider">
-                        <span id="opacity-value">20%</span>
-                    </div><div class="orientation-control">
-                        <label>اتجاه الصفحة:</label>                        <div class="radio-group">                            <label class="radio-label">
-                                <input type="radio" name="orientation" value="portrait">
+</div> <div id="custom-background-option" style="margin-top: 15px; display: none;">
+<label class="upload-label" for="background-image">اختر صورة مخصصة:</label>
+<div class="upload-container">
+<input accept="image/*" class="file-input" id="background-image" type="file"/>
+<div class="upload-icon">
+<svg fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 6V18M18 12L6 12" stroke="#3498db" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<span>اختر صورة</span>
+</div>
+</div>
+</div>
+</div>
+<div class="opacity-control"> <label for="background-opacity">شفافية الخلفية:</label>
+<input class="opacity-slider" id="background-opacity" max="1" min="0" step="0.1" type="range" value="0.2"/>
+<span id="opacity-value">20%</span>
+</div><div class="orientation-control">
+<label>اتجاه الصفحة:</label> <div class="radio-group"> <label class="radio-label">
+<input name="orientation" type="radio" value="portrait"/>
                                 عمودي
                             </label>
-                            <label class="radio-label">
-                                <input type="radio" name="orientation" value="landscape" checked>
+<label class="radio-label">
+<input checked="" name="orientation" type="radio" value="landscape"/>
                                 أفقي
                             </label>
-                        </div>
-                    </div>                    <div class="scale-control">
-                        <label class="checkbox-label">
-                            <input type="checkbox" id="scale-to-fit" checked>
-                            ملائمة الصفحة
-                        </label>
-                    </div>
-
-                    <div class="print-size-control">
-                        <label>حجم الطباعة:</label>
-                        <div class="radio-group">
-                            <label class="radio-label">
-                                <input type="radio" name="print-size" value="full" checked>
+</div>
+</div> <div class="scale-control">
+<label class="checkbox-label">
+<input checked="" id="scale-to-fit" type="checkbox"/> التحجيم الذكي للنصوص</label>
+</div>
+<div class="print-size-control">
+<label>حجم الطباعة:</label>
+<div class="radio-group">
+<label class="radio-label">
+<input checked="" name="print-size" type="radio" value="full"/>
                                 صفحة كاملة
                             </label>
-                            <label class="radio-label">
-                                <input type="radio" name="print-size" value="two-halves">
+<label class="radio-label">
+<input name="print-size" type="radio" value="two-halves"/>
                                 نصف ورقة (تكرار العرض مرتين)
                             </label>
-                            <label class="radio-label">
-                                <input type="radio" name="print-size" value="one-half">
+<label class="radio-label">
+<input name="print-size" type="radio" value="one-half"/>
                                 نصف واحد
                             </label>
-                        </div>
-                    </div>
-
-                    <div class="border-control">
-                        <label for="border-style">إطار:</label>
-                        <select id="border-style" class="border-select">
-                            <option value="none">بدون إطار</option>
-                            <option value="solid">إطار بسيط</option>
-                            <option value="double">إطار مزدوج</option>
-                            <option value="dashed">إطار متقطع</option>
-                            <option value="dotted">إطار منقط</option>
-                            <option value="groove">إطار محفور</option>
-                            <option value="ridge">إطار بارز</option>
-                        </select>
-                        <div class="border-options">
-                            <div class="border-width-control">
-                                <label for="border-width">سمك الإطار:</label>
-                                <div class="border-width-input-group">
-                                    <input type="number" id="border-width" value="2" min="1" max="15">
-                                    <span>px</span>
-                                </div>
-                            </div>                            <div class="color-control">                                <label for="border-color">لون الإطار:</label>
-                                <input type="hidden" id="border-color" value="#000000">
-                                <div class="color-presets">
-                                    <div class="color-preset active" data-color="#000000" style="background-color: #000000;"></div>
-                                    <div class="color-preset" data-color="#FF0000" style="background-color: #FF0000;"></div>
-                                    <div class="color-preset" data-color="#FF6600" style="background-color: #FF6600;"></div>
-                                    <div class="color-preset" data-color="#FFCC00" style="background-color: #FFCC00;"></div>
-                                    <div class="color-preset" data-color="#009900" style="background-color: #009900;"></div>
-                                    <div class="color-preset" data-color="#0066CC" style="background-color: #0066CC;"></div>
-                                    <div class="color-preset" data-color="#9900CC" style="background-color: #9900CC;"></div>
-                                    <div class="color-preset" data-color="#2ecc71" style="background-color: #2ecc71;"></div>
-                                    <div class="color-preset" data-color="#e74c3c" style="background-color: #e74c3c;"></div>
-                                    <div class="color-preset" data-color="#3498db" style="background-color: #3498db;"></div>
-                                    <div class="color-preset" data-color="#f1c40f" style="background-color: #f1c40f;"></div>
-                                    <div class="color-preset" data-color="#9b59b6" style="background-color: #9b59b6;"></div>
-                                    <div class="color-preset" data-color="#1abc9c" style="background-color: #1abc9c;"></div>
-                                    <div class="color-preset" data-color="#e67e22" style="background-color: #e67e22;"></div>
-                                    <div class="color-preset" data-color="#34495e" style="background-color: #34495e;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>        <div class="buttons">
-                      <button id="print-btn" onclick="printPreview()">
+<label class="radio-label"><input name="print-size" type="radio" value="four-quarters"/> أربعة أرباع (تكرار العرض أربع مرات)</label><label class="radio-label"><input name="print-size" type="radio" value="two-different"/> عرضان مختلفان</label></div>
+</div>
+<div class="border-control">
+<label for="border-style">إطار:</label>
+<select class="border-select" id="border-style">
+<option value="none">بدون إطار</option>
+<option value="solid">إطار بسيط</option>
+<option value="double">إطار مزدوج</option>
+<option value="dashed">إطار متقطع</option>
+<option value="dotted">إطار منقط</option>
+<option value="groove">إطار محفور</option>
+<option value="ridge">إطار بارز</option>
+</select>
+<div class="border-options">
+<div class="border-width-control">
+<label for="border-width">سمك الإطار:</label>
+<div class="border-width-input-group">
+<input id="border-width" max="15" min="1" type="number" value="2"/>
+<span>px</span>
+</div>
+</div> <div class="color-control"> <label for="border-color">لون الإطار:</label>
+<input id="border-color" type="hidden" value="#000000"/>
+<div class="color-presets">
+<div class="color-preset active" data-color="#000000" style="background-color: #000000;"></div>
+<div class="color-preset" data-color="#FF0000" style="background-color: #FF0000;"></div>
+<div class="color-preset" data-color="#FF6600" style="background-color: #FF6600;"></div>
+<div class="color-preset" data-color="#FFCC00" style="background-color: #FFCC00;"></div>
+<div class="color-preset" data-color="#009900" style="background-color: #009900;"></div>
+<div class="color-preset" data-color="#0066CC" style="background-color: #0066CC;"></div>
+<div class="color-preset" data-color="#9900CC" style="background-color: #9900CC;"></div>
+<div class="color-preset" data-color="#2ecc71" style="background-color: #2ecc71;"></div>
+<div class="color-preset" data-color="#e74c3c" style="background-color: #e74c3c;"></div>
+<div class="color-preset" data-color="#3498db" style="background-color: #3498db;"></div>
+<div class="color-preset" data-color="#f1c40f" style="background-color: #f1c40f;"></div>
+<div class="color-preset" data-color="#9b59b6" style="background-color: #9b59b6;"></div>
+<div class="color-preset" data-color="#1abc9c" style="background-color: #1abc9c;"></div>
+<div class="color-preset" data-color="#e67e22" style="background-color: #e67e22;"></div>
+<div class="color-preset" data-color="#34495e" style="background-color: #34495e;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="spacing-control"><label for="text-gap">المسافة بين النصوص (مم)</label><input id="text-gap" max="30" min="0" step="1" type="range" value="8"/><output id="gap-value">8</output> مم</div><div><label for="vertical-align">موقع مجموعة النصوص</label><select class="border-select" id="vertical-align"><option value="center">الوسط</option><option value="flex-start">الأعلى</option><option value="flex-end">الأسفل</option></select></div></div>
+</div>
+</div> <div class="buttons">
+<button id="print-btn" onclick="printPreview()" type="button">
                             طباعة
                         </button>
-        </div>
-        <div class="copyright no-print">All Copyrights Saved &copy; Ghaith Alrawi 2025</div>
-    </div>    <div class="preview" id="preview">
-        <div class="preview-text" id="preview-text1"></div>
-        <div class="preview-text" id="preview-text2"></div>
-        <div class="preview-text" id="preview-text3"></div>
-    </div>
-    <div id="preview-half-container"></div>
-    <script>
-        const fontLink = document.createElement('link');
-        fontLink.rel = 'stylesheet';
-        fontLink.href = 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&family=Droid+Arabic+Kufi:wght@400;700&family=Tajawal:wght@400;700&display=swap';
-        document.head.appendChild(fontLink);
-        
-        const text1 = document.getElementById('text1');
-        const text2 = document.getElementById('text2');
-        const text3 = document.getElementById('text3');
-        
-        const preview = document.getElementById('preview');
-        const previewText1 = document.getElementById('preview-text1');
-        const previewText2 = document.getElementById('preview-text2');
-        const previewText3 = document.getElementById('preview-text3');
-        
-        const fontFamily1 = document.getElementById('font-family1');
-        const fontFamily2 = document.getElementById('font-family2');
-        const fontFamily3 = document.getElementById('font-family3');
-        const fontSize1 = document.getElementById('font-size1');
-        const fontSize2 = document.getElementById('font-size2');
-        const fontSize3 = document.getElementById('font-size3');
-        const fontColor1 = document.getElementById('font-color1');
-        const fontColor2 = document.getElementById('font-color2');
-        const fontColor3 = document.getElementById('font-color3');
-        const textAlign = 'center';
-        
-        const backgroundImage = document.getElementById('background-image');
-        const backgroundOpacity = document.getElementById('background-opacity');
-        const opacityValue = document.getElementById('opacity-value');
-        const orientationRadios = document.querySelectorAll('input[name="page-orientation"]');
-        const borderStyle = document.getElementById('border-style');
-        const borderWidth = document.getElementById('border-width');
-        const borderColor = document.getElementById('border-color');
-        const backgroundOptions = document.querySelectorAll('input[name="background-option"]');
-        const customBackgroundOption = document.getElementById('custom-background-option');
-        
-        const printBtn = document.getElementById('print-btn');
-        
-        document.querySelectorAll('.color-preset').forEach(preset => {
-            preset.addEventListener('click', function() {
-                const color = this.getAttribute('data-color');
-                const parent = this.closest('.color-control');
-                
-                parent.querySelectorAll('.color-preset').forEach(p => p.classList.remove('active'));
-                this.classList.add('active');
+<button class="clear-button" onclick="clearOffer()" type="button">مسح المحتوى</button></div>
+<div class="copyright no-print">All Copyrights Saved © Ghaith Alrawi 2025</div>
+</div> <div aria-label="معاينة ورقة الطباعة" class="preview" id="preview"></div>
 
-                if (parent.closest('.border-control')) {
-                    borderColor.value = color;
-                } else {
-                    const section = parent.closest('.text-section');
-                    const sectionIndex = Array.from(document.querySelectorAll('.text-section')).indexOf(section);
-                    const fontColorInput = document.getElementById(`font-color${sectionIndex + 1}`);
-                    if (fontColorInput) {
-                        fontColorInput.value = color;
-                    }
-                }
-                updatePreview();
-            });
-        });
+<div class="desktop-preview-toolbar no-print">
+<div><strong>المعاينة المباشرة</strong><small id="desktop-preview-info">A4</small></div>
+<button onclick="printPreview()" type="button">طباعة العرض</button>
+<button class="clear-button" onclick="clearOffer()" type="button">مسح المحتوى</button></div>
 
-        function updatePreview() {
-            previewText1.textContent = text1.value;
-            previewText2.textContent = text2.value;
-            previewText3.textContent = text3.value;
 
-            const text1Size = fontSize1.value;
-            const text2Size = fontSize2.value;
-            const text3Size = fontSize3.value;
 
-            previewText1.style.marginBottom = Math.max(20, text1Size / 2) + 'px';
-            previewText1.style.fontFamily = fontFamily1.value;
-            previewText1.style.fontSize = text1Size + 'px';
-            previewText1.style.color = fontColor1.value;
-            previewText1.style.textAlign = textAlign;
-            previewText1.style.fontWeight = document.getElementById('bold1').checked ? 'bold' : 'normal';
-            previewText1.style.fontStyle = document.getElementById('italic1').checked ? 'italic' : 'normal';
-            previewText1.style.textDecoration = document.getElementById('underline1').checked ? 'underline' : 'none';
-            previewText1.style.zIndex = '2';
-            previewText1.style.position = 'relative';
-
-            previewText2.style.marginBottom = Math.max(20, text2Size / 2) + 'px';
-            previewText2.style.fontFamily = fontFamily2.value;
-            previewText2.style.fontSize = text2Size + 'px';
-            previewText2.style.color = fontColor2.value;
-            previewText2.style.textAlign = textAlign;
-            previewText2.style.fontWeight = document.getElementById('bold2').checked ? 'bold' : 'normal';
-            previewText2.style.fontStyle = document.getElementById('italic2').checked ? 'italic' : 'normal';
-            previewText2.style.textDecoration = document.getElementById('underline2').checked ? 'underline' : 'none';
-            previewText2.style.zIndex = '2';
-            previewText2.style.position = 'relative';
-
-            previewText3.style.marginBottom = Math.max(20, text3Size / 2) + 'px';
-            previewText3.style.fontFamily = fontFamily3.value;
-            previewText3.style.fontSize = text3Size + 'px';
-            previewText3.style.color = fontColor3.value;
-            previewText3.style.textAlign = textAlign;
-            previewText3.style.fontWeight = document.getElementById('bold3').checked ? 'bold' : 'normal';
-            previewText3.style.fontStyle = document.getElementById('italic3').checked ? 'italic' : 'normal';
-            previewText3.style.textDecoration = document.getElementById('underline3').checked ? 'underline' : 'none';
-            previewText3.style.zIndex = '2';
-            previewText3.style.position = 'relative';
-
-            const selectedBackgroundOption = document.querySelector('input[name="background-option"]:checked').value;
-            const opacity = backgroundOpacity.value;
-            preview.style.backgroundColor = 'white';
-            preview.style.position = 'relative';
-            
-            const backgroundDiv = document.createElement('div');
-            backgroundDiv.style.position = 'absolute';
-            backgroundDiv.style.top = '0';
-            backgroundDiv.style.left = '0';
-            backgroundDiv.style.right = '0';
-            backgroundDiv.style.bottom = '0';
-            backgroundDiv.style.zIndex = '1';
-            backgroundDiv.style.opacity = opacity;
-            
-            if (selectedBackgroundOption === 'none') {
-                preview.style.backgroundImage = 'none';
-                backgroundDiv.remove();
-            } else if (selectedBackgroundOption === 'default') {
-                backgroundDiv.style.backgroundImage = 'url("alfajr.PNG")';
-                backgroundDiv.style.backgroundSize = 'contain';
-                backgroundDiv.style.backgroundPosition = 'center';
-                backgroundDiv.style.backgroundRepeat = 'no-repeat';
-                preview.appendChild(backgroundDiv);
-            } else if (selectedBackgroundOption === 'custom' && backgroundImage.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    backgroundDiv.style.backgroundImage = `url(${e.target.result})`;
-                    backgroundDiv.style.backgroundSize = 'contain';
-                    backgroundDiv.style.backgroundPosition = 'center';
-                    backgroundDiv.style.backgroundRepeat = 'no-repeat';
-                    if (preview.contains(backgroundDiv) && document.querySelector('input[name="print-size"]:checked').value === 'two-halves') {
-                        updateHalfPreview();
-                    }
-                };
-                reader.readAsDataURL(backgroundImage.files[0]);
-                preview.appendChild(backgroundDiv);
-            }
-
-            preview.querySelectorAll('div').forEach(div => {
-                if (div !== backgroundDiv && div !== previewText1 && div !== previewText2 && div !== previewText3) {
-                    div.remove();
-                }
-            });            
-            const selectedBorderStyle = borderStyle.value;
-            const borderWidthValue = borderWidth.value;
-            const selectedBorderColor = borderColor ? borderColor.value : '#000000';
-            
-            if (selectedBorderStyle !== 'none') {
-                preview.style.border = `${borderWidthValue}px ${selectedBorderStyle} ${selectedBorderColor}`;
-            } else {
-                preview.style.border = 'none';
-            }
-            
-            preview.style.position = 'relative';
-            preview.style.zIndex = '1';
-            
-            updateHalfPreview();
-        }        
-        printBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            printPreview();
-        });        
-        backgroundOptions.forEach(option => {
-            option.addEventListener('change', function() {
-                if (this.value === 'custom') {
-                    customBackgroundOption.style.display = 'block';
-                } else {
-                    customBackgroundOption.style.display = 'none';
-                }
-                updatePreview();
-            });
-        });
-        
-        window.addEventListener('beforeprint', function(event) {
-            const selectedBorderStyle = borderStyle.value || 'solid';
-            if (selectedBorderStyle !== 'none') {
-                const borderWidthValue = borderWidth.value || '3';
-                const selectedBorderColor = borderColor.value || '#000000';
-                preview.style.setProperty('border', `${borderWidthValue}px ${selectedBorderStyle} ${selectedBorderColor}`, 'important');
-            }
-            
-            preview.style.setProperty('overflow', 'hidden', 'important');
-            preview.style.setProperty('page-break-after', 'avoid', 'important');
-            preview.style.setProperty('page-break-inside', 'avoid', 'important');
-            preview.style.setProperty('page-break-before', 'avoid', 'important');
-            
-            if (window.matchMedia('(max-width: 768px)').matches) {
-                previewText1.style.marginBottom = '4mm';
-                previewText2.style.marginBottom = '4mm';
-                previewText3.style.marginBottom = '0';
-            }
-        });
-        
-        window.addEventListener('afterprint', function() {
-            updatePreview();
-            var pc = document.getElementById('print-container');
-            if (pc) pc.remove();
-            var ps = document.getElementById('dynamic-print-style');
-            if (ps) ps.remove();
-            isPrinting = false;
-        });
-
-        backgroundImage.addEventListener('change', updatePreview);
-
-        text1.addEventListener('input', updatePreview);
-        text2.addEventListener('input', updatePreview);
-        text3.addEventListener('input', updatePreview);
-        fontSize1.addEventListener('input', updatePreview);
-        fontSize2.addEventListener('input', updatePreview);
-        fontSize3.addEventListener('input', updatePreview);
-        fontFamily1.addEventListener('change', updatePreview);
-        fontFamily2.addEventListener('change', updatePreview);
-        fontFamily3.addEventListener('change', updatePreview);
-        document.getElementById('bold1').addEventListener('change', updatePreview);
-        document.getElementById('italic1').addEventListener('change', updatePreview);
-        document.getElementById('underline1').addEventListener('change', updatePreview);
-        document.getElementById('bold2').addEventListener('change', updatePreview);
-        document.getElementById('italic2').addEventListener('change', updatePreview);
-        document.getElementById('underline2').addEventListener('change', updatePreview);
-        document.getElementById('bold3').addEventListener('change', updatePreview);
-        document.getElementById('italic3').addEventListener('change', updatePreview);
-        document.getElementById('underline3').addEventListener('change', updatePreview);
-        borderStyle.addEventListener('change', updatePreview);
-        borderWidth.addEventListener('input', updatePreview);        backgroundOpacity.addEventListener('input', function() {
-            opacityValue.textContent = Math.round(this.value * 100) + '%';
-            updatePreview();
-        });
-
-        document.querySelectorAll('input[name="print-size"]').forEach(function(radio) {
-            radio.addEventListener('change', function() {
-                updatePreview();
-            });
-        });
-
-        document.querySelectorAll('.border-control .color-preset').forEach(preset => {
-            preset.addEventListener('click', function() {
-                const color = this.getAttribute('data-color');
-                borderColor.value = color;
-                updatePreview();
-            });
-        });        
-        orientationRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-                const orientation = this.value;
-                const styleSheet = document.styleSheets[0];
-                
-                for (let i = 0; i < styleSheet.cssRules.length; i++) {
-                    const rule = styleSheet.cssRules[i];
-                    if (rule.type === CSSRule.MEDIA_RULE && rule.conditionText.includes('print')) {
-                        for (let j = 0; j < rule.cssRules.length; j++) {
-                            const subRule = rule.cssRules[j];
-                            if (subRule.selectorText === '@page') {
-                                if (orientation === 'landscape') {
-                                    subRule.style.size = 'A4 landscape';
-                                } else {
-                                    subRule.style.size = 'A4 portrait';
-                                }
-                                break;
-                            }
-                        }
-                    }
-                }
-                
-                if (orientation === 'landscape') {
-                    preview.style.width = '297mm';
-                    preview.style.height = '210mm';
-                } else {
-                    preview.style.width = '210mm';
-                    preview.style.height = '297mm';
-                }
-            });
-        });        
-        function updateHalfPreview() {
-            var printSizeInput = document.querySelector('input[name="print-size"]:checked');
-            var printSize = printSizeInput ? printSizeInput.value : 'full';
-            
-            var halfContainer = document.getElementById('preview-half-container');
-            if (!halfContainer) return;
-            
-            if (printSize === 'full') {
-                halfContainer.style.display = 'none';
-                preview.style.display = 'block';
-                return;
-            }
-            
-            // Hide original preview, show half container
-            preview.style.display = 'none';
-            halfContainer.style.display = 'flex';
-            halfContainer.innerHTML = '';
-            
-            // Match orientation
-            var orientationInput = document.querySelector('input[name="orientation"]:checked');
-            var orientation = orientationInput ? orientationInput.value : 'landscape';
-            if (orientation === 'landscape') {
-                halfContainer.classList.add('landscape');
-            } else {
-                halfContainer.classList.remove('landscape');
-            }
-            
-            halfContainer.classList.toggle('repeat-halves', printSize === 'two-halves');
-
-            // Apply border
-            var bStyle = borderStyle.value;
-            var bWidth = borderWidth.value;
-            var bColor = borderColor ? borderColor.value : '#000000';
-            if (bStyle !== 'none') {
-                halfContainer.style.border = bWidth + 'px ' + bStyle + ' ' + bColor;
-            } else {
-                halfContainer.style.border = '1px solid #ddd';
-            }
-            
-            // Get background settings
-            var selectedBg = document.querySelector('input[name="background-option"]:checked');
-            var bgValue = selectedBg ? selectedBg.value : 'default';
-            var opacity = backgroundOpacity.value;
-            
-            var halfCount = printSize === 'two-halves' ? 2 : 1;
-            
-            for (var i = 0; i < halfCount; i++) {
-                if (i === 1) {
-                    var divider = document.createElement('div');
-                    divider.className = 'half-preview-divider';
-                    halfContainer.appendChild(divider);
-                }
-                
-                var halfDiv = document.createElement('div');
-                halfDiv.className = 'half-preview-section';
-                halfDiv.style.position = 'relative';
-                halfDiv.style.backgroundColor = 'white';
-                
-                // Add background
-                if (bgValue !== 'none') {
-                    var bgDiv = document.createElement('div');
-                    bgDiv.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:0;z-index:1;opacity:' + opacity + ';background-size:contain;background-position:center;background-repeat:no-repeat;';
-                    if (bgValue === 'default') {
-                        bgDiv.style.backgroundImage = 'url("alfajr.PNG")';
-                    } else if (bgValue === 'custom') {
-                        var existingBg = preview.querySelector('div[style*="background-image"]');
-                        if (existingBg) {
-                            bgDiv.style.backgroundImage = existingBg.style.backgroundImage;
-                        }
-                    }
-                    halfDiv.appendChild(bgDiv);
-                }
-                
-                // Add text elements
-                for (var j = 1; j <= 3; j++) {
-                    var textDiv = document.createElement('div');
-                    textDiv.className = 'preview-text';
-                    textDiv.style.position = 'relative';
-                    textDiv.style.zIndex = '2';
-                    textDiv.style.lineHeight = '1.5';
-                    textDiv.style.textAlign = 'center';
-                    
-                    var textEl = document.getElementById('text' + j);
-                    var fontSizeEl = document.getElementById('font-size' + j);
-                    var fontFamilyEl = document.getElementById('font-family' + j);
-                    var fontColorEl = document.getElementById('font-color' + j);
-                    var boldEl = document.getElementById('bold' + j);
-                    var italicEl = document.getElementById('italic' + j);
-                    var underlineEl = document.getElementById('underline' + j);
-                    
-                    textDiv.textContent = textEl.value;
-                    
-                    var fullSize = parseInt(fontSizeEl.value) || 16;
-                    var scaledSize = fullSize * 0.55;
-                    
-                    textDiv.style.fontSize = scaledSize + 'px';
-                    textDiv.style.fontFamily = fontFamilyEl.value;
-                    textDiv.style.color = fontColorEl.value;
-                    textDiv.style.fontWeight = boldEl.checked ? 'bold' : 'normal';
-                    textDiv.style.fontStyle = italicEl.checked ? 'italic' : 'normal';
-                    textDiv.style.textDecoration = underlineEl.checked ? 'underline' : 'none';
-                    textDiv.style.marginBottom = Math.max(5, scaledSize / 4) + 'px';
-                    
-                    halfDiv.appendChild(textDiv);
-                }
-
-                if (printSize === 'two-halves') {
-                    halfDiv.style.border = bStyle !== 'none' ? bWidth + 'px ' + bStyle + ' ' + bColor : 'none';
-                    halfContainer.style.border = 'none';
-                }
-                
-                halfContainer.appendChild(halfDiv);
-            }
-            
-            // If one-half, add divider and empty bottom
-            if (printSize === 'one-half') {
-                var dividerLine = document.createElement('div');
-                dividerLine.className = 'half-preview-divider';
-                halfContainer.appendChild(dividerLine);
-                
-                var emptyHalf = document.createElement('div');
-                emptyHalf.className = 'half-preview-section half-preview-empty';
-                halfContainer.appendChild(emptyHalf);
-            }
-        }
-
-        window.addEventListener('load', function() {
-            const loadingOverlay = document.getElementById('loading-overlay');
-            if (loadingOverlay) {
-                loadingOverlay.style.opacity = '0';
-                setTimeout(() => {
-                    loadingOverlay.style.display = 'none';
-                }, 500);
-            }
-            updateOrientation('landscape');
-            updatePreview();
-        });
-    </script>
-    <script>
-        const previewElem = document.getElementById('preview');
-        const orientationInputs = document.getElementsByName('orientation');
-
-        function updateOrientation(orientationType) {
-            if (orientationType === 'landscape') {
-                previewElem.classList.add('landscape');
-                document.documentElement.style.setProperty('--page-size', 'A4 landscape');
-            } else {
-                previewElem.classList.remove('landscape');
-                document.documentElement.style.setProperty('--page-size', 'A4 portrait');
-            }
-        }        
-        const printStyleElement = document.createElement('style');
-        printStyleElement.id = 'print-orientation-style';
-        printStyleElement.textContent = `@page { size: A4 landscape; }`;
-        document.head.appendChild(printStyleElement);
-        
-        orientationInputs.forEach(input => {
-            input.addEventListener('change', function() {
-                updateOrientation(this.value);
-                if (document.querySelector('input[name="print-size"]:checked').value === 'two-halves') {
-                    updateHalfPreview();
-                }
-                printStyleElement.textContent = `@page { size: ${this.value === 'landscape' ? 'A4 landscape' : 'A4 portrait'}; }`;
-            });
-        });        
-        let isPrinting = false;
-        function printPreviewFull() {
-            if (isPrinting) return; 
-            isPrinting = true;
-            
-            const originalBorder = preview.style.border;
-            const originalHeight = preview.style.height;
-            const originalOverflow = preview.style.overflow;
-            
-            const selectedBorderStyle = borderStyle ? borderStyle.value : 'solid';
-            const borderWidthValue = borderWidth ? borderWidth.value : '3';
-            const selectedBorderColor = borderColor ? borderColor.value : '#000000';
-            
-            if (selectedBorderStyle !== 'none') {
-                preview.style.border = `${borderWidthValue}px ${selectedBorderStyle} ${selectedBorderColor}`;
-            }
-            
-            preview.style.overflow = 'hidden';
-            
-            const enhancedPrintStyle = document.createElement('style');
-            enhancedPrintStyle.id = 'enhanced-print-border';
-            enhancedPrintStyle.innerHTML = `
-                @media print {
-                    @page {
-                        size: ${document.querySelector('input[name="orientation"]:checked').value === 'landscape' ? 'A4 landscape' : 'A4 portrait'};
-                        margin: 0;
-                    }
-                    
-                    body {
-                        margin: 0 !important;
-                        padding: 0 !important;
-                        -webkit-print-color-adjust: exact !important;
-                        print-color-adjust: exact !important;
-                    }
-                    
-                    .preview {
-                        border: ${selectedBorderStyle !== 'none' ? `${borderWidthValue}px ${selectedBorderStyle} ${selectedBorderColor}` : 'none'} !important;
-                        overflow: hidden !important;
-                        page-break-after: avoid !important;
-                        page-break-before: avoid !important;
-                        page-break-inside: avoid !important;
-                    }
-                }
-            `;
-            document.head.appendChild(enhancedPrintStyle);
-            
-            setTimeout(() => {
-                window.print();
-                
-                setTimeout(() => {
-                    preview.style.border = originalBorder;
-                    preview.style.height = originalHeight;
-                    preview.style.overflow = originalOverflow;
-                    
-                    const enhancedStyle = document.getElementById('enhanced-print-border');
-                    if (enhancedStyle) enhancedStyle.remove();
-                    isPrinting = false;
-                }, 500);
-            }, 200);
-        }
-        function printPreview() {
-            var printSizeInput = document.querySelector('input[name="print-size"]:checked');
-            var printSize = printSizeInput ? printSizeInput.value : 'full';
-            
-            if (printSize === 'full') {
-                printPreviewFull();
-                return;
-            }
-            
-            if (isPrinting) return;
-            isPrinting = true;
-            
-            var orientation = document.querySelector('input[name="orientation"]:checked').value;
-            var isLandscape = orientation === 'landscape';
-            var selectedBorderStyle = borderStyle ? borderStyle.value : 'solid';
-            var bWidth = borderWidth ? borderWidth.value : '3';
-            var selectedBorderColor = borderColor ? borderColor.value : '#000000';
-            var borderCSS = selectedBorderStyle !== 'none' 
-                ? bWidth + 'px ' + selectedBorderStyle + ' ' + selectedBorderColor 
-                : 'none';
-            
-            var oldPC = document.getElementById('print-container');
-            if (oldPC) oldPC.remove();
-            var oldPS = document.getElementById('dynamic-print-style');
-            if (oldPS) oldPS.remove();
-            
-            var pageWidth = isLandscape ? '297mm' : '210mm';
-            var pageHeight = isLandscape ? '210mm' : '297mm';
-            var halfHeight = isLandscape ? '105mm' : '148.5mm';
-            var halfCount = printSize === 'two-halves' ? 2 : 1;
-            
-            var printContainer = document.createElement('div');
-            printContainer.id = 'print-container';
-
-            // Print the exact two repeated halves shown in the preview.
-            if (printSize === 'two-halves') {
-                updateHalfPreview();
-                var repeatPreview = document.getElementById('preview-half-container');
-                printContainer.className = 'repeat-halves';
-                Array.from(repeatPreview.children).forEach(function(child) {
-                    printContainer.appendChild(child.cloneNode(true));
-                });
-                document.body.appendChild(printContainer);
-                var repeatStyle = document.createElement('style');
-                repeatStyle.id = 'dynamic-print-style';
-                repeatStyle.textContent = `@media print {
-                    @page { size: A4 ${orientation}; margin: 0; }
-                    html, body { width: ${pageWidth}; height: ${pageHeight}; margin: 0 !important; padding: 0 !important; }
-                    body > *:not(#print-container) { display: none !important; }
-                    #print-container.repeat-halves { display: flex !important; flex-direction: column; position: relative; width: ${pageWidth}; height: ${pageHeight}; margin: 0; padding: 0; box-sizing: border-box; break-inside: avoid; overflow: hidden; }
-                    #print-container.repeat-halves .half-preview-section { flex: 0 0 50%; height: 50%; }
-                }`;
-                document.head.appendChild(repeatStyle);
-                setTimeout(function() {
-                    window.print();
-                    setTimeout(function() {
-                        if (repeatStyle.isConnected) repeatStyle.remove();
-                        if (printContainer.isConnected) printContainer.remove();
-                        isPrinting = false;
-                    }, 500);
-                }, 200);
-                return;
-            }
-            
-            for (var i = 0; i < halfCount; i++) {
-                if (i === 1) {
-                    var divider = document.createElement('div');
-                    divider.className = 'print-divider';
-                    printContainer.appendChild(divider);
-                }
-                
-                var halfDiv = document.createElement('div');
-                halfDiv.className = 'print-half';
-                
-                var clone = preview.cloneNode(true);
-                clone.removeAttribute('id');
-                clone.style.cssText = 
-                    'width:100%!important;height:100%!important;margin:0!important;' +
-                    'padding:5mm!important;box-shadow:none!important;transform:none!important;' +
-                    'position:relative!important;box-sizing:border-box!important;' +
-                    'display:flex!important;flex-direction:column!important;' +
-                    'align-items:center!important;justify-content:center!important;' +
-                    'border:' + borderCSS + '!important;overflow:hidden!important;' +
-                    'background-color:white!important;';
-                
-                clone.querySelectorAll('.preview-text').forEach(function(t) {
-                    var currentSize = parseFloat(t.style.fontSize) || 16;
-                    t.style.fontSize = (currentSize * 0.55) + 'px';
-                    var currentMargin = parseFloat(t.style.marginBottom) || 10;
-                    t.style.marginBottom = (currentMargin * 0.4) + 'px';
-                    t.style.textShadow = 'none';
-                    t.style.transform = 'none';
-                });
-                
-                halfDiv.appendChild(clone);
-                printContainer.appendChild(halfDiv);
-            }
-            
-            document.body.appendChild(printContainer);
-            
-            var printStyle = document.createElement('style');
-            printStyle.id = 'dynamic-print-style';
-            var pageSize = isLandscape ? 'A4 landscape' : 'A4 portrait';
-            printStyle.innerHTML = 
-                '@media print {' +
-                ' @page { size: ' + pageSize + '; margin: 0; }' +
-                ' body { margin:0!important;padding:0!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important; }' +
-                ' body > *:not(#print-container) { display:none!important; }' +
-                ' .preview { display:none!important; }' +
-                ' #print-container { display:flex!important;flex-direction:column!important;width:' + pageWidth + '!important;height:' + pageHeight + '!important;margin:0!important;padding:0!important;page-break-inside:avoid!important; }' +
-                ' .print-half { width:' + pageWidth + '!important;height:calc(' + halfHeight + ' - 0.5mm)!important;overflow:hidden!important;box-sizing:border-box!important;padding:2mm!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important; }' +
-                ' .print-divider { width:100%!important;height:0!important;border-top:1px dashed #aaa!important;margin:0!important;padding:0!important; }' +
-                '}';
-            document.head.appendChild(printStyle);
-            
-            setTimeout(function() {
-                window.print();
-                setTimeout(function() {
-                    var ps = document.getElementById('dynamic-print-style');
-                    if (ps) ps.remove();
-                    var pc = document.getElementById('print-container');
-                    if (pc) pc.remove();
-                    isPrinting = false;
-                }, 500);
-            }, 200);
-        }
-        document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('loading-overlay').style.display = 'none';
-            
-            setupMobileNavigation();
-        });
-        
-        function setupMobileNavigation() {
-            const isMobile = window.matchMedia('(max-width: 768px)').matches;
-            const mobileNavigation = document.getElementById('mobile-navigation');
-            const container = document.querySelector('.container');
-            
-            if (isMobile) {
-                mobileNavigation.style.display = 'flex';
-                
-                mobileEditBtn.addEventListener('click', () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: 'smooth'
-                    });
-                    container.style.display = 'block';
-                    
-                    setTimeout(() => {
-                        container.classList.add('highlight-animate');
-                        setTimeout(() => {
-                            container.classList.remove('highlight-animate');
-                        }, 1000);
-                    }, 300);
-                });
-                
-                mobilePrintBtn.addEventListener('click', () => {
-                    printPreview();
-                });
-                
-                previewBtn.addEventListener('click', function() {
-                    const previewEl = document.getElementById('preview');
-                    previewEl.scrollIntoView({ behavior: 'smooth' });
-                    
-                    setTimeout(() => {
-                        previewEl.classList.add('highlight-preview');
-                        setTimeout(() => {
-                            previewEl.classList.remove('highlight-preview');
-                        }, 1000);
-                    }, 300);
-                });
-            }
-            
-            window.addEventListener('resize', () => {
-                const isMobileNow = window.matchMedia('(max-width: 768px)').matches;
-                mobileNavigation.style.display = isMobileNow ? 'flex' : 'none';
-            });
-        }
-        
-        const style = document.createElement('style');
-        style.textContent = `
-            .highlight-animate {
-                animation: highlightElement 1s ease;
-            }
-            
-            @keyframes highlightElement {
-                0% { box-shadow: 0 0 0 rgba(52, 152, 219, 0); }
-                50% { box-shadow: 0 0 20px rgba(52, 152, 219, 0.5); }
-                100% { box-shadow: 0 0 0 rgba(52, 152, 219, 0); }
-            }
-        `;
-        document.head.appendChild(style);
-    </script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const sheet=$('preview'), editor=document.querySelector('.container'), toolbar=document.querySelector('.desktop-preview-toolbar');
+const settingsKey='alfajr-offer-print-settings-v3';
+const textIds=new Set(['text1','text2','text3','old-price','second-title','second-name','second-price','second-old']);
+const chosen=name=>document.querySelector('input[name="'+name+'"]:checked')?.value;
+const numeric=(id, fallback,min,max)=>{const n=Number($(id).value);return $(id).value===''||!Number.isFinite(n)?fallback:Math.min(max,Math.max(min,n));};
+let customImage='', printing=false, frame=0;
+const orientationStyle=document.createElement('style');document.head.append(orientationStyle);
+const fontLink=document.createElement('link');fontLink.rel='stylesheet';fontLink.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&family=Droid+Arabic+Kufi:wght@400;700&family=Tajawal:wght@400;700&display=swap';document.head.append(fontLink);
+function saveSettings(){try{const values={};editor.querySelectorAll('input[id],select[id]').forEach(el=>{if(el.type!=='file'&&!textIds.has(el.id))values[el.id]=el.type==='checkbox'?el.checked:el.value;});for(const name of ['orientation','print-size','background-option'])values[name]=chosen(name);localStorage.setItem(settingsKey,JSON.stringify(values));if(customImage){try{localStorage.setItem(settingsKey+'-image',customImage);}catch(e){localStorage.removeItem(settingsKey+'-image');}}}catch(e){}}
+function restoreSettings(){try{const values=JSON.parse(localStorage.getItem(settingsKey)||'{}');for(const [key,value] of Object.entries(values)){const el=$(key);if(el&&el.type!=='file'&&!textIds.has(key)){if(el.type==='checkbox')el.checked=!!value;else el.value=value;}else for(const radio of editor.querySelectorAll('input[type=radio]'))if(radio.name===key&&radio.value===value)radio.checked=true;} customImage=localStorage.getItem(settingsKey+'-image')||'';if(chosen('background-option')==='custom'&&!customImage)document.querySelector('input[name="background-option"][value="default"]').checked=true;}catch(e){} syncSwatches();}
+function syncSwatches(){editor.querySelectorAll('.color-control').forEach(group=>{const input=group.querySelector('input[type=hidden]');if(input)group.querySelectorAll('.color-preset').forEach(p=>p.classList.toggle('active',p.dataset.color.toUpperCase()===input.value.toUpperCase()));});}
+function priceText(raw){let text=raw.trim();if(!text)return '';const normalized=text.replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٬,]/g,'').replace('٫','.');if($('format-price').checked&&/^\d+(?:\.\d+)?$/.test(normalized)){const [whole,decimal]=normalized.split('.');text=whole.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(decimal!==undefined?'.'+decimal:'');}if($('show-currency').checked&&!/د\s*\.?\s*ع|دينار|IQD/i.test(text))text+=' د.ع';return text;}
+function makeCell(second,empty,scale){const cell=document.createElement('div');cell.className='offer-cell'+(empty?' offer-empty':'');if(empty)return cell;
+const border=$('border-style').value;if(border!=='none')cell.style.border=`${numeric('border-width',2,1,15)}px ${border} ${$('border-color').value}`;
+const bgMode=chosen('background-option');if(bgMode!=='none'){const bg=document.createElement('div');bg.className='offer-bg';bg.style.opacity=$('background-opacity').value;const url=bgMode==='default'?'alfajr.PNG':customImage;if(url)bg.style.backgroundImage=`url("${url}")`;cell.append(bg);}
+const content=document.createElement('div');content.className='offer-content';const vals=second?[$('second-title').value,$('second-name').value,$('second-price').value]:[$('text1').value,$('text2').value,$('text3').value];
+for(let i=1;i<=3;i++){const raw=vals[i-1],old=second?$('second-old').value:$('old-price').value;if(!raw.trim()&&!(i===3&&$('show-old-price').checked&&old.trim()))continue;const line=document.createElement('div');line.className='offer-line';line.dataset.baseSize=numeric('font-size'+i,60,10,200)*scale;line.style.fontFamily=$('font-family'+i).value;line.style.color=$('font-color'+i).value;line.style.fontWeight=$('bold'+i).checked?'700':'400';line.style.fontStyle=$('italic'+i).checked?'italic':'normal';line.style.textDecoration=$('underline'+i).checked?'underline':'none';const x=numeric('offset-x'+i,0,-50,50);line.style.width=`max(10%, calc(100% - ${Math.abs(x)*2}mm))`;line.style.left=x+'mm';line.style.top=numeric('offset-y'+i,0,-50,50)+'mm';line.style.fontSize=line.dataset.baseSize+'px';if(i===3){if($('show-old-price').checked&&old.trim()){const o=document.createElement('span');o.className='offer-old';o.textContent=priceText(old);line.append(o);}const p=document.createElement('span');p.className='offer-current';p.textContent=priceText(raw);line.append(p);}else line.textContent=raw;content.append(line);}
+cell.append(content);return cell;}
+function fitContent(content){const lines=[...content.children];if(!lines.length)return;const rect=content.getBoundingClientRect();const zoom=rect.width/content.clientWidth||1;const apply=f=>lines.forEach(l=>l.style.fontSize=Math.max(1,Number(l.dataset.baseSize)*f)+'px');function fits(){const bounds=content.getBoundingClientRect();return lines.every(l=>{const r=l.getBoundingClientRect();return l.scrollWidth<=l.clientWidth+1&&r.left>=bounds.left-1*zoom&&r.right<=bounds.right+1*zoom&&r.top>=bounds.top-1*zoom&&r.bottom<=bounds.bottom+1*zoom;});}apply(1);if($('scale-to-fit').checked&&!fits()){let lo=0,hi=1;for(let i=0;i<16;i++){const mid=(lo+hi)/2;apply(mid);if(fits())lo=mid;else hi=mid;}apply(lo);}content.dataset.overflow=String(!fits());}
+function fitPreview(){if(printing)return;const desktop=matchMedia('(min-width:769px)').matches,land=sheet.classList.contains('landscape'),w=(land?297:210)*96/25.4,h=(land?210:297)*96/25.4;let maxW,maxH;if(desktop){const st=getComputedStyle(document.body);maxW=document.body.clientWidth-editor.getBoundingClientRect().width-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight)-parseFloat(st.columnGap)-12;maxH=document.body.clientHeight-toolbar.getBoundingClientRect().height-parseFloat(st.paddingTop)-parseFloat(st.paddingBottom)-parseFloat(st.rowGap)-12;}else{maxW=document.documentElement.clientWidth-24;maxH=Infinity;}sheet.style.setProperty('--preview-zoom',Math.max(.05,Math.min(1,maxW/w,maxH/h)));sheet.querySelectorAll('.offer-content').forEach(fitContent);}
+function render(){const mode=chosen('print-size')||'full',land=chosen('orientation')==='landscape',quarter=mode==='four-quarters',full=mode==='full';sheet.classList.toggle('landscape',land);sheet.style.setProperty('--sheet-cols',quarter?2:1);sheet.style.setProperty('--sheet-rows',full?1:2);sheet.style.setProperty('--cell-padding',full?'10mm':'5mm');sheet.style.setProperty('--text-gap',numeric('text-gap',8,0,30)*(full?1:.55)+'mm');sheet.style.setProperty('--vertical-align',$('vertical-align').value);sheet.replaceChildren();const count=quarter?4:full?1:2;for(let i=0;i<count;i++)sheet.append(makeCell(mode==='two-different'&&i===1,mode==='one-half'&&i===1,full?1:quarter?.48:.55));$('second-offer').hidden=mode!=='two-different';$('old-price-row').hidden=!$('show-old-price').checked;$('second-old-row').hidden=!$('show-old-price').checked;$('custom-background-option').style.display=chosen('background-option')==='custom'?'block':'none';$('opacity-value').textContent=Math.round(Number($('background-opacity').value)*100)+'%';$('gap-value').textContent=$('text-gap').value;const modes={full:'صفحة كاملة','one-half':'نصف واحد','two-halves':'تكرار النصف مرتين','four-quarters':'أربعة أرباع','two-different':'عرضان مختلفان'};$('desktop-preview-info').textContent='A4 '+(land?'أفقي':'عمودي')+' • '+modes[mode];orientationStyle.textContent='@page { size: A4 '+(land?'landscape':'portrait')+'; margin:0; }';fitPreview();}
+function scheduleRender(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{render();saveSettings();});}
+function clearOffer(){for(const id of ['text2','text3','old-price','second-name','second-price','second-old'])$(id).value='';$('text1').value=$('second-title').value='عرض خاص';render();$('text2').focus();}
+async function printPreview(){if(printing)return;printing=true;cancelAnimationFrame(frame);try{printing=false;render();printing=true;if(document.fonts)await document.fonts.ready;sheet.querySelectorAll('.offer-content').forEach(fitContent);window.print();}finally{printing=false;fitPreview();}}
+editor.addEventListener('input',scheduleRender);editor.addEventListener('change',scheduleRender);editor.addEventListener('click',e=>{const preset=e.target.closest('.color-preset');if(!preset)return;const hidden=preset.closest('.color-control').querySelector('input[type=hidden]');if(hidden){hidden.value=preset.dataset.color;syncSwatches();scheduleRender();}});
+$('background-image').addEventListener('change',()=>{const file=$('background-image').files[0];customImage='';try{localStorage.removeItem(settingsKey+'-image');}catch(e){}if(file){const reader=new FileReader();reader.onload=()=>{customImage=String(reader.result);scheduleRender();};reader.readAsDataURL(file);}else scheduleRender();});
+window.addEventListener('resize',fitPreview);window.addEventListener('beforeprint',()=>{sheet.querySelectorAll('.offer-content').forEach(fitContent);});window.addEventListener('afterprint',()=>{printing=false;fitPreview();});document.addEventListener('keydown',e=>{if(e.key==='F9'){e.preventDefault();printPreview();}});restoreSettings();render();if(document.fonts){document.fonts.ready.then(fitPreview);document.fonts.addEventListener('loadingdone',fitPreview);}$('loading-overlay').style.display='none';
+</script>
+<script src="./pwa.js"></script>
 </body>
 </html>
